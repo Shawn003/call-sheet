@@ -1,47 +1,61 @@
 # Call Sheet
 
-A tiny call sheet app for a film shoot day. Enter the date, location and general call, add scenes and cast, and get a clean, time-ordered call sheet that anyone can open on their phone.
+A tiny call sheet app for a film shoot day.
+
+**Live demo:** https://shawn003.github.io/call-sheet/call-sheet/
+
+## Screenshots
+
+| Call sheet | Edit | Shared link |
+|---|---|---|
+| ![Call sheet view](screenshots/sheet.png) | ![Edit view](screenshots/edit.png) | ![Sheet opened from a shared link](screenshots/shared-link.png) |
 
 ## Features
 
-- **Shoot day**: date, location, general call time
-- **Scenes**: scene number, short description, time
-- **Cast**: name, character, call time
-- **Call sheet view**: cast calls and scenes sorted by time, mobile-first
-- **Saves in the browser** (localStorage), no sign-in
-- **Share link**: the whole sheet is encoded in the URL (`#s=...`), so anyone can open it read-only, with no server or account
-- **Print**: prints just the sheet
-- **Paste a scene list**: paste plain text, one scene per line, and it fills in the scenes
-- **Automated tests** for the core logic
+- **Shoot day:** date, location, general call time
+- **Scenes:** number, description, time
+- **Cast:** name, character, call time
+- **Call sheet:** sorted by time, mobile-friendly
+- **Saves in the browser:** localStorage, no sign-in
+- **Share link:** the whole sheet is encoded in the URL and opens read-only
+- **Print**
+- **Paste a scene list:** plain text, read by a rule-based text parser (not AI)
+- **Automated tests**
+
+## Tech stack
+
+Plain HTML, CSS and JavaScript (ES modules). No framework, no build step, no dependencies. Tests use Node's built-in test runner. Hosted on GitHub Pages.
 
 ## Run locally
 
-No build step and no dependencies. ES modules need a local server, so the file can't just be double-clicked:
-
 ```bash
-npm start            # or: python3 -m http.server 8000
+cd call-sheet && python3 -m http.server 8090
 ```
+
+Then open http://localhost:8090
 
 ## Tests
 
 ```bash
-npm test             # uses Node's built-in test runner (Node 18+)
+cd call-sheet && node --test
 ```
 
 ## Project structure
 
 ```
-index.html          page layout (edit view + sheet view)
-style.css           styles, mobile layout, print styles
-src/sheet.js        pure logic: sorting, time formatting, share-link encoding, scene-list parser
-src/app.js          DOM: rendering, events, saving to localStorage
-tests/sheet.test.js unit tests for src/sheet.js
+index.html            page layout
+style.css             styles, including mobile and print
+src/sheet.js          pure logic
+src/app.js            UI and events
+tests/sheet.test.js   tests for the logic
 ```
 
-Logic and UI are kept separate so the logic can be tested without a browser.
+Logic and UI are separate so the logic can be tested without a browser.
 
-## Deploy (GitHub Pages)
+## How I used AI
 
-1. Push this repo to GitHub (public).
-2. Go to **Settings → Pages**, set Source to **Deploy from a branch**, choose `main` and `/ (root)`, then click Save.
-3. After about a minute the app is live at `https://<username>.github.io/<repo-name>/`.
+TODO: fill in
+
+## What I cut / what's next
+
+TODO: fill in

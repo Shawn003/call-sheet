@@ -64,15 +64,16 @@ export function normalizeSheet(data) {
     location: str(day.location),
     generalCall: str(day.generalCall),
   };
+  const safeId = (v) => (typeof v === 'string' && /^[a-z0-9]{1,30}$/i.test(v) ? v : newId());
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
   sheet.scenes = list(data.scenes).map((s) => ({
-    id: str(s.id) || newId(),
+    id: safeId(s.id),
     number: str(s.number),
     description: str(s.description),
     time: str(s.time),
   }));
   sheet.cast = list(data.cast).map((c) => ({
-    id: str(c.id) || newId(),
+    id: safeId(c.id),
     name: str(c.name),
     character: str(c.character),
     time: str(c.time),
@@ -125,6 +126,7 @@ export function parseSceneLine(line) {
   if (!rest) return null;
 
   let time = '';
+  rest = rest.replace(/\b([ap])\.m\.?\s*$/i, '$1m'); // "9:30 a.m." -> "9:30 am"
   const withMinutes = /(\d{1,2})[:.](\d{2})\s*(am|pm)?\s*$/i.exec(rest);
   const hourOnly = /\b(\d{1,2})\s*(am|pm)\s*$/i.exec(rest);
   if (withMinutes) {

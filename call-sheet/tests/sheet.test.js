@@ -45,6 +45,11 @@ test('share link round-trips, including Malayalam text', () => {
   assert.deepEqual(back, sheet);
 });
 
+test('share link cannot inject HTML through ids', () => {
+  const evil = normalizeSheet({ scenes: [{ id: '"><img src=x onerror=alert(1)>', number: '1' }] });
+  assert.match(evil.scenes[0].id, /^[a-z0-9]+$/i);
+});
+
 test('decodeSheet returns null for a broken link', () => {
   assert.equal(decodeSheet('not*valid'), null);
 });
@@ -58,6 +63,8 @@ test('parseSceneLine handles common formats', () => {
     { number: '4', description: 'EXT. BEACH - Fight', time: '16:00' });
   assert.deepEqual(parseSceneLine('7. Rooftop, 12am'),
     { number: '7', description: 'Rooftop', time: '00:00' });
+  assert.deepEqual(parseSceneLine('1 | Kitchen | 9:30 a.m.'),
+    { number: '1', description: 'Kitchen', time: '09:30' });
 });
 
 test('parseSceneList skips blank and unreadable lines', () => {

@@ -63,10 +63,10 @@ function renderRows(listName) {
         <label><span>${f.label}</span>
           <input type="${f.type}" value="${escapeHtml(item[f.key])}"
             placeholder="${f.placeholder || ''}"
-            data-list="${listName}" data-id="${item.id}" data-key="${f.key}">
+            data-list="${listName}" data-id="${escapeHtml(item.id)}" data-key="${f.key}">
         </label>`).join('')}
       <button type="button" class="remove" aria-label="Remove"
-        data-remove="${listName}" data-id="${item.id}">✕</button>
+        data-remove="${listName}" data-id="${escapeHtml(item.id)}">✕</button>
     </div>`).join('');
   $(`#${listName === 'scenes' ? 'scene' : 'cast'}-rows`).innerHTML =
     rows || '<p class="empty">Nothing added yet.</p>';
@@ -191,8 +191,8 @@ $('#share').addEventListener('click', async () => {
     try {
       await navigator.share({ title: 'Call sheet', url });
       return;
-    } catch {
-      // user closed the share sheet: fall back to copying
+    } catch (err) {
+      if (err.name === 'AbortError') return; // user closed the share menu
     }
   }
   try {
@@ -204,8 +204,15 @@ $('#share').addEventListener('click', async () => {
 });
 
 $('#print').addEventListener('click', () => window.print());
+window.addEventListener('beforeprint', renderSheet);
+
+// a new share link pasted into the address bar: load it
+window.addEventListener('hashchange', () => location.reload());
 
 $('#copy-shared').addEventListener('click', () => {
+  const own = load();
+  const hasOwn = own.day.date || own.day.location || own.scenes.length || own.cast.length;
+  if (hasOwn && !window.confirm('This will replace the call sheet saved on this device. Continue?')) return;
   shared = false;
   save();
   history.replaceState(null, '', location.pathname);
@@ -231,6 +238,7 @@ function start() {
   state = load();
   renderEdit();
   showTab('edit');
+  if (match) toast("That share link is broken, so your own sheet is shown.");
 }
 
 start();
