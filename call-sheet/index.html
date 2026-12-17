@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Call Sheet</title>
+  <meta name="description" content="A tiny call sheet for a film shoot day.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Call Sheet</h1>
+    <nav class="tabs" id="tabs">
+      <button type="button" data-tab="edit" class="active">Edit</button>
+      <button type="button" data-tab="sheet">Sheet</button>
+    </nav>
+  </header>
+
+  <div class="banner" id="shared-banner" hidden>
+    <span>You're viewing a shared call sheet.</span>
+    <button type="button" id="copy-shared">Make an editable copy</button>
+  </div>
+
+  <main>
+    <!-- EDIT VIEW -->
+    <section id="edit-view">
+      <fieldset class="card">
+        <legend>Shoot day</legend>
+        <label>Date <input type="date" data-day="date"></label>
+        <label>Location <input type="text" data-day="location" placeholder="e.g. Fort Kochi Beach"></label>
+        <label>General call <input type="time" data-day="generalCall"></label>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend>Scenes</legend>
+        <div id="scene-rows"></div>
+        <button type="button" class="add" data-add="scenes">+ Add scene</button>
+
+        <details class="paste">
+          <summary>Paste a scene list</summary>
+          <p class="hint">One scene per line: number, description, time.<br>
+            e.g. <code>12A | INT. KITCHEN - Breakfast | 9:30 am</code></p>
+          <textarea id="paste-text" rows="5" placeholder="1 | INT. KITCHEN - Breakfast | 09:00&#10;2, EXT. BEACH - Walk, 11:30"></textarea>
+          <button type="button" id="paste-fill">Fill scenes</button>
+          <p class="hint" id="paste-result" role="status"></p>
+        </details>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend>Cast</legend>
+        <div id="cast-rows"></div>
+        <button type="button" class="add" data-add="cast">+ Add cast</button>
+      </fieldset>
+
+      <button type="button" class="danger" id="clear-all">Clear everything</button>
+    </section>
+
+    <!-- SHEET VIEW -->
+    <section id="sheet-view" hidden>
+      <div class="actions">
+        <button type="button" id="share">Share link</button>
+        <button type="button" id="print">Print</button>
+      </div>
+      <article id="sheet"></article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

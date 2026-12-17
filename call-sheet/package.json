@@ -1,0 +1,11 @@
+{
+  "name": "call-sheet",
+  "version": "1.0.0",
+  "description": "A tiny call sheet app for a film shoot day.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node --test"
+  }
+}
