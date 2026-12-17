@@ -8,7 +8,7 @@ A tiny call sheet app for a film shoot day.
 
 | Call sheet | Edit | Shared link |
 |---|---|---|
-| ![Call sheet view](screenshots/sheet.png) | ![Edit view](screenshots/edit.png) | ![Sheet opened from a shared link](screenshots/shared-link.png) |
+| ![Call sheet view](call-sheet/screenshots/sheet.png) | ![Edit view](call-sheet/screenshots/edit.png) | ![Sheet opened from a shared link](call-sheet/screenshots/shared-link.png) |
 
 ## Features
 
@@ -43,11 +43,11 @@ cd call-sheet && node --test
 ## Project structure
 
 ```
-index.html            page layout
-style.css             styles, including mobile and print
-src/sheet.js          pure logic
-src/app.js            UI and events
-tests/sheet.test.js   tests for the logic
+call-sheet/index.html            page layout
+call-sheet/style.css             styles, including mobile and print
+call-sheet/src/sheet.js          pure logic
+call-sheet/src/app.js            UI and events
+call-sheet/tests/sheet.test.js   tests for the logic
 ```
 
 Logic and UI are separate so the logic can be tested without a browser.
